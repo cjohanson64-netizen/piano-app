@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link id="link-element" rel="stylesheet" href="./css/styles1.css">
+    <title>Piano Keyboard</title>
+</head>
+<body>
+    <header class="container">
+        <h1>Piano Keyboard App</h1>
+        <select name="style-select" id="style-select">
+            <option value="1">Blue Theme</option>
+            <option value="2">Red Theme</option>
+        </select>
+        <details>
+            <summary>Instructions</summary>
+            <ul>
+                <li>Press any key on the piano to add a note to the staff below.</li>
+                <li>Change the instrument by selecting an instrument from the dropdown. Default is sine wave.</li>
+                <li>Change the tempo of the song by inputting a whole number in the tempo field. Default is 120 BPM.
+                    <br> (NOTE: range available is 120 to 240 BPM)
+                </li>
+                <li>Press the buttons in the playback controls panel to hear your song!</li>
+                <ul>
+                    <li>Press "▶" to play the song</li>
+                    <li>Press "⏹" to stop the song</li>
+                    <li>Press "🗑" to clear the song and start over</li>
+                </ul>
+            </ul>
+        </details>
+    </header>
+    <br>
+    <main>
+        <section id="settings-section">
+            <div class="container">
+                <div class="settings-inputs">
+                    <select name="instrument-select" id="instrument-select">
+                        <option value="sine">Select Instrument</option>
+                        <option value="sine">Sine Wave</option>
+                        <option value="triangle">Triangle Wave</option>
+                        <option value="square">Square Wave</option>
+                        <option value="sawtooth">Sawtooth Wave</option>
+                    </select>
+                    <div>
+                        <label for="tempo-input">Tempo:</label>
+                        <input id="tempo-input" type="number" placeholder="120-240" min="120" max="240" step="1">
+                    </div>
+                    <div id="playback-controls">
+                        <label for="playback-controls">Playback Controls:</label>
+                        <button id="play-button" class="playback">▶</button>
+                        <button id="stop-button" class="playback">⏹</button>
+                        <button id="clear-button" class="playback">🗑</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <br>
+        <section id="piano" class="container">
+            <button id="key-c4" class="white-key">C</button>
+            <button id="key-cs4" class="black-key">C#</button>
+            <button id="key-d4" class="white-key">D</button>
+            <button id="key-ds4" class="black-key">D#</button>
+            <button id="key-e4" class="white-key">E</button>
+            <button id="key-f4" class="white-key">F</button>
+            <button id="key-fs4" class="black-key">F#</button>
+            <button id="key-g4" class="white-key">G</button>
+            <button id="key-gs4" class="black-key">G#</button>
+            <button id="key-a4" class="white-key">A</button>
+            <button id="key-as4" class="black-key">A#</button>
+            <button id="key-b4" class="white-key">B</button>
+            <button id="key-c5" class="white-key">C</button>
+            <button id="key-cs5" class="black-key">C#</button>
+            <button id="key-d5" class="white-key">D</button>
+            <button id="key-ds5" class="black-key">D#</button>
+            <button id="key-e5" class="white-key">E</button>
+            <button id="key-f5" class="white-key">F</button>
+            <button id="key-fs5" class="black-key">F#</button>
+            <button id="key-g5" class="white-key">G</button>
+            <button id="key-gs5" class="black-key">G#</button>
+            <button id="key-a5" class="white-key">A</button>
+            <button id="key-as5" class="black-key">A#</button>
+            <button id="key-b5" class="white-key">B</button>
+            <button id="key-c6" class="white-key">C</button>
+        </section>
+        <br>
+        <section id="staff" class="staff container">
+            <img id="treble-clef" src="./assets/Treble Clef.png" alt="treble-clef">
+        </section>
+    </main>
+    <br>
+    <footer class="container">
+<details>
+  <summary>
+    App created by Carl Biggers-Johanson
+    <a href="mailto:cjohanson64@gmail.com" class="email">cjohanson64@gmail.com</a>
+  </summary>
+
+  <p><b>Notes for Further Development</b></p>
+  <ul>
+    <li>Current architecture intentionally separates state, UI, and orchestration.</li>
+    <li>Each melody note is stored with a unique ID to support future editing.</li>
+    <li>Playback highlighting is decoupled from audio using scheduled timers.</li>
+    <li>Audio stop behavior safely cancels all queued UI effects.</li>
+  </ul>
+
+  <p><b>Planned Enhancements</b></p>
+  <ol>
+    <li>Editable notes directly on the staff</li>
+    <li>Variable note durations and rests</li>
+    <li>Keyboard-based input with octave shifting</li>
+    <li>Pause / Resume playback</li>
+    <li>Volume and articulation control</li>
+  </ol>
+</details>
+
+    </footer>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
